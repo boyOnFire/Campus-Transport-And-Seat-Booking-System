@@ -96,6 +96,7 @@ public class BookingForm {
                     (Route) routeBox.getSelectedItem(), (String) stopBox.getSelectedItem(), dateField.getText());
             refreshTable();
             clearForm();
+            showMessage("Booking added.");
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage());
         }
@@ -122,6 +123,7 @@ public class BookingForm {
                     (String) stopBox.getSelectedItem(), dateField.getText());
             refreshTable();
             clearForm();
+            showMessage("Booking updated.");
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage());
         }
@@ -141,6 +143,7 @@ public class BookingForm {
             service.deleteBooking(id);
             refreshTable();
             clearForm();
+            showMessage("Booking deleted.");
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage());
         }
@@ -189,6 +192,10 @@ public class BookingForm {
             return -1;
         }
         return (int) tableModel.getValueAt(row, 0);
+    }
+
+    private void showMessage(String message) {
+        JOptionPane.showMessageDialog(frame, message, "Done", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void showError(String message) {
